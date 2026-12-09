@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mycelium Caliper (G0752)</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage">
+    <div id="game" aria-label="Mycelium Caliper game canvas"></div>
+
+    <!-- Shown while a request to the backend is slow -->
+    <div id="net-loading" class="overlay hidden" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span id="net-loading-text">Contacting the grove…</span>
+    </div>
+
+    <!-- Shown when the backend cannot be reached or fails -->
+    <div id="net-error" class="overlay hidden" role="alertdialog" aria-labelledby="net-error-title">
+      <div class="card">
+        <h2 id="net-error-title">Lost the signal</h2>
+        <p id="net-error-msg"></p>
+        <pre id="net-error-hint"></pre>
+        <div class="row">
+          <button id="net-retry" type="button">Retry</button>
+          <button id="net-dismiss" type="button" class="ghost">Dismiss</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+  </main>
+
+  <noscript>This game needs JavaScript.</noscript>
+
+  <!-- Phaser 3 (Canvas 2D renderer only - no WebGL, no 3D) -->
+  <script src="lib/phaser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui/widgets.js"></script>
+  <script src="js/ui/art.js"></script>
+  <script src="js/ui/backdrop.js"></script>
+  <script src="js/ui/caliper.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/scenes/boot.js"></script>
+  <script src="js/scenes/menu.js"></script>
+  <script src="js/scenes/levels.js"></script>
+  <script src="js/scenes/howto.js"></script>
+  <script src="js/scenes/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
